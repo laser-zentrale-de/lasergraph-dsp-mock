@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/laser-zentrale-de/lasergraph-dsp-mock/actions/workflows/ci.yaml/badge.svg)](https://github.com/laser-zentrale-de/lasergraph-dsp-mock/actions/workflows/ci.yaml)
 [![Release](https://github.com/laser-zentrale-de/lasergraph-dsp-mock/actions/workflows/release.yaml/badge.svg)](https://github.com/laser-zentrale-de/lasergraph-dsp-mock/actions/workflows/release.yaml)
+[![Latest release](https://img.shields.io/github/v/release/laser-zentrale-de/lasergraph-dsp-mock)](https://github.com/laser-zentrale-de/lasergraph-dsp-mock/releases/latest)
+[![Container image](https://ghcr-badge.egpl.dev/laser-zentrale-de/lasergraph-dsp-mock/latest_tag?trim=major&label=image)](https://github.com/laser-zentrale-de/lasergraph-dsp-mock/pkgs/container/lasergraph-dsp-mock)
 
 Simulates Lasergraph DSPs for testing the application without hardware. Every
 mock logs its traffic to the console as `HH:MM:SS.mmm [tag] message`.
