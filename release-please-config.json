@@ -3,7 +3,9 @@
   "packages": {
     ".": {
       "release-type": "go",
-      "package-name": "lasergraph-dsp-mock"
+      "package-name": "lasergraph-dsp-mock",
+      "bump-minor-pre-major": true,
+      "bump-patch-for-minor-pre-major": true
     }
   }
 }
