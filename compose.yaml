@@ -1,0 +1,12 @@
+# TCP mock DSPs on ports 8210, 8211, 8212 (TCP_COUNT changes the number;
+# keep the port range below in sync).
+services:
+  lasergraph-dsp-mock:
+    build:
+      context: .
+      dockerfile: Containerfile
+    environment:
+      TCP_PORT: "8210"
+      TCP_COUNT: "3"
+    ports:
+      - "8210-8212:8210-8212"
