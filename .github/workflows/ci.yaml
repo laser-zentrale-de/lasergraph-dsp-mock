@@ -8,15 +8,26 @@ on:
 jobs:
   commitcheck:
     runs-on: ubuntu-latest
+    env:
+      COG_VERSION: 7.0.0
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          # Check the PR head, not the synthetic "Merge X into Y" commit.
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: cocogitto/cocogitto-action@v3
-        with:
-          check: true
+      - name: Install cocogitto
+        run: |
+          curl -sSL "https://github.com/cocogitto/cocogitto/releases/download/${COG_VERSION}/cocogitto-${COG_VERSION}-x86_64-unknown-linux-musl.tar.gz" \
+            | tar xz -C /tmp
+          sudo install "$(find /tmp -name cog -type f | head -1)" /usr/local/bin/cog
+      - name: Check commit messages
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            echo "New branch, no base to compare against"; exit 0
+          fi
+          cog check "$BASE..$HEAD"
 
   test:
     runs-on: ubuntu-latest
